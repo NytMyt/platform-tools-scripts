@@ -1,0 +1,11 @@
+{
+  "token_name": "NH56",
+  "symbol": "NH56",
+  "decimals": 18,
+  "total_supply": 1000000000,
+  "contract_address": "0x446C0A32B6FFe6c14aad77F18500A2d5838BfEAF",
+  "deployer": "0x9FE3f6331E343a4D4b1285888795A88C7C5F1D40",
+  "tx_hash": "0xf8775b7be3535d3e3305ce06384ad9a16f0f51924c770f7d4f10cf5132db179b",
+  "network": "Polygon Mainnet",
+  "chain_id": 137
+}

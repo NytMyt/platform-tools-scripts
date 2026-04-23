@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Ocean Villa",
+    "room_type": "Villa",
+    "price_per_night": 8600000.0,
+    "capacity": 4,
+    "description": "Villa hướng biển, hồ bơi riêng, không gian yên tĩnh cho gia đình và nhóm bạn.",
+    "images": [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Deluxe Suite",
+    "room_type": "Suite",
+    "price_per_night": 5500000.0,
+    "capacity": 2,
+    "description": "Suite cao cấp với ban công lớn, giường king-size và khu vực làm việc riêng.",
+    "images": [
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Family Room",
+    "room_type": "Family",
+    "price_per_night": 4200000.0,
+    "capacity": 4,
+    "description": "Phòng gia đình rộng rãi, đầy đủ tiện nghi cho kỳ nghỉ thoải mái cùng trẻ nhỏ.",
+    "images": [
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Garden Bungalow",
+    "room_type": "Bungalow",
+    "price_per_night": 3900000.0,
+    "capacity": 2,
+    "description": "Bungalow riêng tư giữa khu vườn nhiệt đới, phù hợp cặp đôi nghỉ dưỡng.",
+    "images": [
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1470246973918-29a93221c455?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Sunset Premium",
+    "room_type": "Premium",
+    "price_per_night": 6100000.0,
+    "capacity": 3,
+    "description": "Phòng cao cấp ngắm hoàng hôn trực diện biển, nội thất sang trọng hiện đại.",
+    "images": [
+      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Honeymoon Suite",
+    "room_type": "Suite",
+    "price_per_night": 6800000.0,
+    "capacity": 2,
+    "description": "Không gian lãng mạn cho cặp đôi, bồn tắm lớn và dịch vụ trang trí theo yêu cầu.",
+    "images": [
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Executive Ocean View",
+    "room_type": "Executive",
+    "price_per_night": 7300000.0,
+    "capacity": 3,
+    "description": "Phòng hạng thương gia với tầm nhìn biển toàn cảnh và khu lounge riêng.",
+    "images": [
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    "name": "Sky Penthouse",
+    "room_type": "Penthouse",
+    "price_per_night": 12500000.0,
+    "capacity": 6,
+    "description": "Penthouse thượng hạng 2 phòng ngủ, phòng khách lớn, bếp riêng và view 360°.",
+    "images": [
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1617098474202-0d0d7f60f8ab?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+    ]
+  }
+]

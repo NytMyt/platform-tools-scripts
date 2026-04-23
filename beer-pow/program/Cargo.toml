@@ -1,0 +1,13 @@
+[package]
+name = "beer_pow_program"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "1.18"
+thiserror = "1.0"
+borsh = { version = "1.5", features = ["derive"] }
+spl-token = { version = "4.0", features = ["no-entrypoint"] }

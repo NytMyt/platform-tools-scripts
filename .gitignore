@@ -1,0 +1,11 @@
+
+*.apk
+build/
+dist/
+_internal/
+output/*.exe
+
+.env
+*.env
+
+client_secret.json

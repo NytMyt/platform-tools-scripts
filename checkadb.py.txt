@@ -1,0 +1,4 @@
+import os
+def click (device_name,x,y):
+	os.system(adb.exe -s "+device_name+" shell input tab "+str(x)+" "+str(y))
+click("emulator-5554",188,271)

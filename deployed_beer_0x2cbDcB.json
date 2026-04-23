@@ -1,0 +1,11 @@
+{
+  "token_name": "BEER",
+  "symbol": "BEER",
+  "decimals": 18,
+  "total_supply": 10000000,
+  "contract_address": "0x2cbDcB4c8Bf45d000363a50bf1C9909801D12ba4",
+  "deployer": "0x9FE3f6331E343a4D4b1285888795A88C7C5F1D40",
+  "tx_hash": "0xb765e3377c07a00196f2ff830d7803671a8389381f3e92d63e08d14ebcf4780b",
+  "network": "Polygon Mainnet",
+  "chain_id": 137
+}

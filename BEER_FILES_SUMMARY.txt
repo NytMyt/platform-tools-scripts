@@ -1,0 +1,291 @@
+════════════════════════════════════════════════════════════════════════
+🍺 BEER TOKEN - COMPLETE FILES SUMMARY
+════════════════════════════════════════════════════════════════════════
+
+📅 Updated: April 22, 2026
+🔧 Contract Pool: 0xae76a5E921A710C9523445Caeed5060D4d9b2ddE
+📱 Token: 0xFB36aC3c58d10a2393CEef471C5a15E438e0787d
+
+════════════════════════════════════════════════════════════════════════
+📂 ORGANIZED BY CATEGORY
+════════════════════════════════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════
+🌐 WEB MINING PLATFORM (NEW!)
+═══════════════════════════════════════════════════════════════════════
+
+✨ MAIN INTERFACE:
+├─ beer_web_mining_v2.html ⭐⭐⭐ START HERE
+│  ├─ Mới nhất, UI đẹp nhất
+│  ├─ Desktop + Mobile responsive
+│  ├─ Real-time statistics
+│  ├─ MetaMask integration
+│  ├─ SHA-256 mining engine
+│  ├─ Claim rewards button
+│  └─ Usage: Double-click or open in browser
+│
+├─ beer_mining_web.html
+│  ├─ Version 1 (still works)
+│  ├─ Less features than v2
+│  └─ Usage: Same as v2
+│
+└─ beer_mining_worker.js
+   ├─ Web Worker for threading
+   ├─ Prevents UI blocking
+   └─ Optional (embedded in HTML)
+
+🖥️ SERVER:
+├─ run_mining_server.py
+│  ├─ HTTP server for web mining
+│  ├─ Share URL with friends
+│  ├─ Access from mobile
+│  ├─ Usage: python run_mining_server.py
+│  ├─ Default: http://localhost:8888
+│  └─ Share: http://YOUR_IP:8888/beer_web_mining_v2.html
+
+═══════════════════════════════════════════════════════════════════════
+⛏️ COMMAND-LINE MINING (ORIGINAL)
+═══════════════════════════════════════════════════════════════════════
+
+🔥 MAIN MINER:
+├─ beer_miner.py
+│  ├─ CPU/GPU mining software
+│  ├─ Multi-threaded
+│  ├─ Real-time statistics
+│  ├─ Usage: python beer_miner.py 0xWallet --threads 4
+│  └─ Features: SHA-256, difficulty targeting, hash rate calc
+│
+├─ claim_rewards.py
+│  ├─ Claim mining rewards
+│  ├─ Check pending balance
+│  ├─ Pool statistics
+│  ├─ Usage: python claim_rewards.py claim --wallet 0x... --key 0x... --pool 0x...
+│  └─ Features: Gas estimation, transaction confirmation
+│
+└─ pool_monitor.py
+   ├─ Real-time pool dashboard
+   ├─ Monitor active miners
+   ├─ Export statistics
+   ├─ Usage: python pool_monitor.py 0xPoolAddress --mode dashboard
+   └─ Features: Live stats, JSON export, top miners
+
+═══════════════════════════════════════════════════════════════════════
+🔐 SMART CONTRACTS
+═══════════════════════════════════════════════════════════════════════
+
+✅ DEPLOYED & LIVE:
+├─ BEER_Token.sol
+│  ├─ Address: 0xFB36aC3c58d10a2393CEef471C5a15E438e0787d
+│  ├─ Supply: 1,000,000,000 (fixed)
+│  ├─ Decimals: 18
+│  ├─ Status: ✅ DEPLOYED on Polygon
+│  └─ Features: Immutable, no minting, no owner
+│
+└─ BEERMiningPool.sol
+   ├─ Address: 0xae76a5E921A710C9523445Caeed5060D4d9b2ddE
+   ├─ Status: ✅ DEPLOYED on Polygon
+   ├─ Functions: submitMiningProof, claimRewards, getPoolStats
+   └─ Features: Proof-of-work verification, transparent rewards
+
+═══════════════════════════════════════════════════════════════════════
+📖 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════
+
+🎯 QUICK START:
+├─ README_WEB_MINING.txt ⭐
+│  ├─ Quick reference for web mining
+│  ├─ 2-minute setup
+│  ├─ Troubleshooting
+│  └─ Mobile guide
+│
+├─ BEER_MINING_README.txt
+│  ├─ Quick reference (all methods)
+│  ├─ 3-step quick start
+│  ├─ Commands overview
+│  └─ Common questions
+│
+└─ 00_START_HERE.txt
+   ├─ Entry point documentation
+   ├─ Overview of all files
+   └─ Which file to use
+
+📚 DETAILED GUIDES:
+├─ WEB_MINING_GUIDE_VI.txt ⭐
+│  ├─ Complete web mining guide
+│  ├─ Desktop + Mobile setup
+│  ├─ Performance tips
+│  ├─ Troubleshooting
+│  └─ Advanced tips
+│
+├─ BEER_MINING_SETUP.txt
+│  ├─ Command-line mining setup
+│  ├─ Python installation
+│  ├─ Dependencies
+│  ├─ Security notes
+│  └─ Troubleshooting (CLI)
+│
+├─ BEER_MINING_COMPLETE_GUIDE.txt
+│  ├─ Comprehensive guide
+│  ├─ Architecture overview
+│  ├─ Economics & calculations
+│  ├─ Advanced configuration
+│  └─ Performance optimization
+│
+└─ BEER_DECENTRALIZED_GUARANTEES.txt
+   ├─ Transparency guarantees
+   ├─ "Phi tập trung" verification
+   ├─ Immutability proof
+   └─ Verification methods
+
+🌍 DEPLOYMENT:
+├─ REMIX_DEPLOY_GUIDE_VI.txt
+│  ├─ Vietnamese Remix guide
+│  ├─ Step-by-step deployment
+│  ├─ MetaMask setup
+│  └─ Contract verification
+│
+└─ BEER_TOKEN_DEPLOYMENT_GUIDE.md
+   ├─ English deployment guide
+   └─ Contract details
+
+📝 CONFIGURATION:
+└─ mining_config_template.json
+   ├─ Configuration template
+   ├─ Contract addresses
+   ├─ RPC endpoints
+   ├─ Mining parameters
+   └─ Pool ABI reference
+
+═══════════════════════════════════════════════════════════════════════
+🚀 QUICK GUIDE: WHICH FILE TO USE?
+═══════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: I want to mine on web browser (RECOMMENDED)
+────────────────────────────────────────────────────────
+1. Open: beer_web_mining_v2.html
+2. Click: Connect MetaMask
+3. Click: Start Mining
+4. Done! ✅
+
+SCENARIO 2: I want to mine on command line (power users)
+─────────────────────────────────────────────────────────
+1. python beer_miner.py 0xYourWallet --threads 4
+2. Monitor mining_stats.json
+3. python claim_rewards.py claim --wallet 0x... --key 0x... --pool 0x...
+4. Done! ✅
+
+SCENARIO 3: I want to share mining with friends
+────────────────────────────────────────────────
+1. python run_mining_server.py
+2. Share: http://YOUR_IP:8888/beer_web_mining_v2.html
+3. Friends access link and mine
+4. Done! ✅
+
+SCENARIO 4: I want mobile mining
+────────────────────────────────
+1. python run_mining_server.py (on PC)
+2. On phone: http://COMPUTER_IP:8888/beer_web_mining_v2.html
+3. Connect MetaMask
+4. Start mining on phone
+5. Done! ✅
+
+SCENARIO 5: I want to understand the system
+────────────────────────────────────────────
+1. Read: BEER_DECENTRALIZED_GUARANTEES.txt
+2. Read: BEER_MINING_COMPLETE_GUIDE.txt
+3. Check: Smart contract code
+4. Verify: On PolygonScan
+5. Done! ✅
+
+═══════════════════════════════════════════════════════════════════════
+💡 FILE SELECTION MATRIX
+═══════════════════════════════════════════════════════════════════════
+
+Need...                          | Use This...
+─────────────────────────────────┼──────────────────────────────────
+Quick web mining                 | beer_web_mining_v2.html
+Mobile mining                    | run_mining_server.py (backend)
+Desktop CLI mining               | beer_miner.py
+Claim rewards                    | claim_rewards.py
+Monitor pool                     | pool_monitor.py
+Quick reference                  | README_WEB_MINING.txt
+Setup guide                      | BEER_MINING_SETUP.txt
+Complete documentation           | BEER_MINING_COMPLETE_GUIDE.txt
+Deployment help                  | REMIX_DEPLOY_GUIDE_VI.txt
+Verify transparency              | BEER_DECENTRALIZED_GUARANTEES.txt
+Configuration template           | mining_config_template.json
+Share with others                | run_mining_server.py
+Understand system                | BEER_MINING_COMPLETE_GUIDE.txt
+Troubleshooting                  | WEB_MINING_GUIDE_VI.txt
+
+═══════════════════════════════════════════════════════════════════════
+📊 STATISTICS
+═══════════════════════════════════════════════════════════════════════
+
+Total Files: 18
+├─ Web files: 3 (HTML + JS)
+├─ Python files: 4 (mining + server)
+├─ Smart contracts: 2 (Solidity)
+├─ Configuration: 1 (JSON)
+├─ Documentation: 8 (guides)
+└─ Total size: ~150KB
+
+════════════════════════════════════════════════════════════════════════
+🎯 NEXT STEPS
+════════════════════════════════════════════════════════════════════════
+
+IF YOU HAVEN'T STARTED YET:
+1. ✅ Open: beer_web_mining_v2.html
+2. ✅ Connect MetaMask
+3. ✅ Start Mining
+
+IF YOU WANT TO SHARE:
+1. ✅ python run_mining_server.py
+2. ✅ Share URL with friends
+
+IF YOU WANT CLI MINING:
+1. ✅ python beer_miner.py 0xWallet --threads 4
+
+IF YOU NEED HELP:
+1. ✅ Read: WEB_MINING_GUIDE_VI.txt or BEER_MINING_SETUP.txt
+2. ✅ Check: Troubleshooting section
+
+════════════════════════════════════════════════════════════════════════
+🔗 IMPORTANT ADDRESSES
+════════════════════════════════════════════════════════════════════════
+
+🍺 BEER Token:
+   0xFB36aC3c58d10a2393CEef471C5a15E438e0787d
+   https://polygonscan.com/token/0xFB36aC3c58d10a2393CEef471C5a15E438e0787d
+
+⛓️ Mining Pool Contract:
+   0xae76a5E921A710C9523445Caeed5060D4d9b2ddE
+   https://polygonscan.com/address/0xae76a5E921A710C9523445Caeed5060D4d9b2ddE
+
+🌍 Network: Polygon (Chain 137)
+
+════════════════════════════════════════════════════════════════════════
+✨ FEATURES MATRIX
+════════════════════════════════════════════════════════════════════════
+
+Feature              | Web Mining | CLI Mining | Pool Monitor
+─────────────────────┼────────────┼────────────┼──────────────
+Easy to use          | ✅✅✅     | ✅✅       | ✅✅
+Mobile support       | ✅✅✅     | ❌         | ❌
+No installation      | ✅✅✅     | ❌         | ❌
+CPU mining          | ✅✅       | ✅✅✅     | N/A
+GPU support         | ❌         | ✅✅✅     | N/A
+Real-time stats     | ✅✅✅     | ✅✅       | ✅✅✅
+Claim rewards       | ✅✅✅     | ✅✅✅     | ❌
+Background mining   | ✅✅✅     | ✅✅✅     | N/A
+Share with others   | ✅✅✅     | ❌         | N/A
+
+════════════════════════════════════════════════════════════════════════
+🎉 YOU'RE ALL SET!
+════════════════════════════════════════════════════════════════════════
+
+Everything is ready to go. Choose your mining method and start!
+
+Recommended: beer_web_mining_v2.html
+
+Good luck mining! 🍺⛏️🚀

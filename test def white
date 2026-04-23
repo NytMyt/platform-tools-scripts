@@ -1,0 +1,62 @@
+import os, time, sys
+try: 
+    import numpy as np
+    import cv2
+except: 
+    os.system("pip install cv2")
+    os.system("pip install numpy")
+    os.system("pip install opencv-python")
+import numpy as np
+import cv2
+
+class ADB:
+    def __init__(self,handle):
+        self.handle = handle
+    def screen_capture(self,name):
+        os.system(f"adb -s {self.handle} exec-out screencap -p > {name}.png ")
+    def click(self,x,y):
+        os.system(f"adb -s {self.handle} shell input tap {x} {y}")
+    def find(self,img='',template_pic_name=False,threshold=0.99):
+        if template_pic_name == False:
+            self.screen_capture(self.handle)
+            template_pic_name = self.handle+'.png'
+        else:
+            self.screen_capture(template_pic_name)
+        img = cv2.imread(img)
+        img2 = cv2.imread(template_pic_name)
+        result = cv2.matchTemplate(img,img2,cv2.TM_CCOEFF_NORMED)
+        loc = np.where(result >= threshold)
+        test_data = list(zip(*loc[::-1]))
+        return test_data
+import os
+from time import sleep
+device_name ="emulator-5554"
+init_adb = "adb.exe -s " + device_name+" shell "
+def key_event(device_name,key):
+	return init_adb+"input keyevent "+str(key)
+def home(device_name):
+	os.system(key_event(device_name,3))
+def back(device_name):
+	os.system(key_event(device_name,4))
+def enter(device_name):
+	os.system(key_event(device_name,66))
+def copy(device_name):
+	os.system(key_event(device_name,278))
+def paste(device_name):
+	os.system(key_event(device_name,279))
+def scroll(device_name,x1,y1,x2,y2):
+	os.system(init_adb+ f"input swipe {x1} {y1} {x2} {y2}")
+def click(device_name,x,y):
+	os.system(init_adb+"input tap "+str(x)+" "+str(y))
+def write(device_name,value):
+	os.system(init_adb+"input text '"+value+"'")
+def Screenshot(device_name):
+	os.system(init_adb+"screencap -p /sdcard/screenshot.png")
+Screenshot(device_name)
+d = ADB("device_name")
+point = d.find('1.png')
+print(point)
+
+
+
+

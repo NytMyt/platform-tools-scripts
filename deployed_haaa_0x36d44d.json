@@ -1,0 +1,13 @@
+{
+  "network": "Polygon (POL) Mainnet",
+  "token_name": "haaa",
+  "symbol": "HAAA",
+  "decimals": 18,
+  "total_supply": 1000000000,
+  "contract_address": "0x36D44d7eFd0374B7Baf25076f5fb7bae53adb414",
+  "deployer": "0x9FE3f6331E343a4D4b1285888795A88C7C5F1D40",
+  "tx_hash": "0x0d382eccc3ba6813eac3e6e1d5ab10aa71a1bf93d9452d4e7a4969445c23650d",
+  "decentralized": true,
+  "mint_authority": "NONE - fully decentralized",
+  "freeze_authority": "NONE - fully decentralized"
+}

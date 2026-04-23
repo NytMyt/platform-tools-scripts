@@ -1,0 +1,89 @@
+{
+  "token": {
+    "address": "0xFB36aC3c58d10a2393CEef471C5a15E438e0787d",
+    "name": "BEER",
+    "symbol": "BEER",
+    "decimals": 18,
+    "network": "Polygon (Matic)",
+    "chain_id": 137
+  },
+  
+  "mining_pool": {
+    "address": "0xae76a5E921A710C9523445Caeed5060D4d9b2ddE",
+    "difficulty_target": 1000000000000000,
+    "reward_per_block": 100000000000000000000,
+    "block_interval_seconds": 10,
+    "network": "Polygon (Matic)"
+  },
+  
+  "miner": {
+    "wallet_address": "SET_YOUR_WALLET_HERE",
+    "use_gpu": false,
+    "cpu_threads": 4,
+    "update_interval_seconds": 1,
+    "log_file": "mining_log.txt"
+  },
+  
+  "rpc": {
+    "primary": "https://polygon-rpc.com",
+    "fallback": [
+      "https://matic-mainnet.chainstacklabs.com",
+      "https://rpc-mainnet.matic.network"
+    ]
+  },
+  
+  "pool_abi": {
+    "functions": {
+      "submitMiningProof": {
+        "description": "Submit proof-of-work to claim rewards",
+        "inputs": ["nonce", "minerAddress", "hashRate"],
+        "outputs": ["success"]
+      },
+      "claimRewards": {
+        "description": "Claim accumulated BEER rewards",
+        "inputs": [],
+        "outputs": ["amount"]
+      },
+      "getPendingRewards": {
+        "description": "Get pending rewards for miner",
+        "inputs": ["miner_address"],
+        "outputs": ["pending_amount"]
+      },
+      "getPoolStats": {
+        "description": "Get mining pool statistics",
+        "inputs": [],
+        "outputs": [
+          "blockNumber",
+          "activeMinerCount", 
+          "totalMinesSubmitted",
+          "totalRewardsDistributed"
+        ]
+      }
+    }
+  },
+  
+  "mining_parameters": {
+    "description": "Proof-of-work parameters",
+    "algorithm": "SHA-256",
+    "difficulty": "hash < 1e15",
+    "nonce_range": "0 to 2^32",
+    "hash_input": "nonce + minerAddress + blockNumber + timestamp",
+    "difficulty_adjustment": "static",
+    "average_blocktime": "10 seconds"
+  },
+  
+  "security": {
+    "private_key": "⚠️  KEEP SAFE - DO NOT SHARE",
+    "private_key_required_for": ["claimRewards"],
+    "private_key_not_needed_for": ["mining", "checking_balance"]
+  },
+  
+  "notes": {
+    "1_setup_miner": "Update wallet_address before mining",
+    "2_deploy_pool": "Deploy BEERMiningPool.sol contract on Remix",
+    "3_update_pool_address": "Replace 'SET_AFTER_DEPLOYMENT' with actual pool address",
+    "4_start_mining": "python beer_miner.py YOUR_WALLET --threads 4",
+    "5_monitor": "Check mining_stats.json for progress",
+    "6_claim": "python claim_rewards.py claim --wallet YOUR_WALLET --key YOUR_KEY --pool POOL_ADDRESS"
+  }
+}

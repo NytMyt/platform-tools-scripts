@@ -1,0 +1,13 @@
+{
+  "network": "Solana Mainnet",
+  "token_name": "a",
+  "symbol": "A",
+  "decimals": 9,
+  "total_supply": 10000000,
+  "contract_address": "Bt8E37ytdSv8qj3DyYPn4DSAfrPjwvzXDKduBjpEidBj",
+  "deployer": "BQHRHDNkdQVkCjy8Rw2FUd3mxhisZuDg9ZmUJi1E6e9t",
+  "tx_hash": "3gFqmU24N7PURDRqJx3SqbrEvTviXudzcdU2XLVFVRJTSgLqXQKa6giBYNuq2cLXpcA5fnjCfzTs5rDaet7fY93w",
+  "decentralized": true,
+  "mint_authority": "NONE - fully decentralized",
+  "freeze_authority": "NONE - fully decentralized"
+}

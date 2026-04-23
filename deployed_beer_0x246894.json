@@ -1,0 +1,13 @@
+{
+  "network": "Base Mainnet",
+  "token_name": "BEER",
+  "symbol": "BEER",
+  "decimals": 18,
+  "total_supply": 1000000000,
+  "contract_address": "0x246894Cc175E04a4Dc5723D2C36ACa7C1d6bc0Db",
+  "deployer": "0x9FE3f6331E343a4D4b1285888795A88C7C5F1D40",
+  "tx_hash": "0x43197e030a5ce2a805552e0a9bcd67dfd97e4121812eb838a610eb0522fe80e6",
+  "decentralized": true,
+  "mint_authority": "NONE - fully decentralized",
+  "freeze_authority": "NONE - fully decentralized"
+}

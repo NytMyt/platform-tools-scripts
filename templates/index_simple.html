@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Luxe Haven Resort</title>
+</head>
+<body>
+    <h1>Welcome to Luxe Haven Resort</h1>
+    <h2>Available Rooms:</h2>
+    {% for room in rooms %}
+    <div>
+        <h3>{{ room.name }}</h3>
+        <p>{{ room.description }}</p>
+        <p>Price: {{ room.price_per_night }} VND</p>
+    </div>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Luxe Haven Resort - Đặt Phòng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #eef2ff 0%, #f8fafc 55%, #ecfeff 100%);
+            min-height: 100vh;
+        }
+        .hero {
+            border-radius: 1rem;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+        .room-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.9rem;
+            transition: transform .2s ease, box-shadow .2s ease;
+            overflow: hidden;
+        }
+        .room-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, .08);
+        }
+        .room-card.active {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, .12);
+        }
+        .room-thumb {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .room-thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 8px 8px 0;
+        }
+        .room-thumb-sm {
+            width: 100%;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            display: block;
+        }
+        .editor-card {
+            border: 1px solid #dbeafe;
+            background: #f8fbff;
+        }
+        .payment-box {
+            border: 1px dashed #93c5fd;
+            border-radius: 0.75rem;
+            background: #eff6ff;
+        }
+        .payment-qr {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4 py-md-5">
+        <div class="hero p-4 p-md-5 mb-4">
+            <h1 class="h2 mb-2">Luxe Haven Resort</h1>
+            <p class="text-secondary mb-0">Chọn phòng phù hợp và đặt phòng ngay trong một màn hình.</p>
+        </div>
+
+        <div id="messageBox" class="mb-3"></div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <h2 class="h5 mb-3">Danh sách phòng</h2>
+                <div class="row g-3" id="roomList">
+                    {% for room in rooms %}
+                    <div class="col-md-6">
+                        <button
+                            type="button"
+                            class="room-card w-100 text-start bg-white p-0"
+                            data-room-id="{{ room["id"] }}"
+                            data-room-name="{{ room["name"] }}"
+                            data-room-capacity="{{ room["capacity"] }}"
+                        >
+                            <img
+                                class="room-thumb"
+                                src="{{ room["images"][0] }}"
+                                alt="{{ room["name"] }}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80';"
+                            >
+                            {% if room["images"]|length > 1 %}
+                            <div class="room-thumbs">
+                                {% for image_url in room["images"][1:4] %}
+                                <img
+                                    class="room-thumb-sm"
+                                    src="{{ image_url }}"
+                                    alt="{{ room["name"] }} ảnh {{ loop.index + 1 }}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80';"
+                                >
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="p-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <strong>{{ room["name"] }}</strong>
+                                    <span class="badge text-bg-light">{{ room["capacity"] }} người</span>
+                                </div>
+                                <p class="text-secondary small mt-2 mb-2">{{ room["description"] }}</p>
+                                <div class="fw-semibold text-primary room-price" data-price="{{ room["price_per_night"] }}"></div>
+                            </div>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Form đặt phòng</h2>
+                        <form id="bookingForm" novalidate>
+                            <input type="hidden" id="room_id" name="room_id">
+
+                            <div class="mb-3">
+                                <label class="form-label">Phòng đã chọn</label>
+                                <input type="text" class="form-control" id="selectedRoomName" placeholder="Bấm chọn phòng bên trái" readonly>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="guest_name">Họ tên</label>
+                                <input class="form-control" id="guest_name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-control" id="email" type="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="phone">Số điện thoại</label>
+                                <input class="form-control" id="phone" placeholder="Không bắt buộc">
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label" for="check_in">Check-in</label>
+                                    <input class="form-control" id="check_in" type="date" required>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label" for="check_out">Check-out</label>
+                                    <input class="form-control" id="check_out" type="date" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="num_guests">Số khách</label>
+                                <input class="form-control" id="num_guests" type="number" min="1" value="1" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="notes">Ghi chú</label>
+                                <textarea class="form-control" id="notes" rows="2" placeholder="Không bắt buộc"></textarea>
+                            </div>
+
+                            <button class="btn btn-primary w-100" id="submitBtn" type="submit">Xác nhận đặt phòng</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card editor-card mt-3 shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Chỉnh sửa phòng trực tiếp</h2>
+                        <form id="editorForm" novalidate>
+                            <div class="mb-2">
+                                <small class="text-secondary">Chọn một phòng ở bên trái để tự động nạp dữ liệu, sửa xong bấm Lưu.</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit_name">Tên phòng</label>
+                                <input class="form-control" id="edit_name" required>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label" for="edit_type">Loại phòng</label>
+                                    <input class="form-control" id="edit_type" required>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label" for="edit_capacity">Số người</label>
+                                    <input class="form-control" id="edit_capacity" type="number" min="1" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit_price">Giá/đêm (VNĐ)</label>
+                                <input class="form-control" id="edit_price" type="number" min="1" step="1000" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit_description">Mô tả</label>
+                                <textarea class="form-control" id="edit_description" rows="2" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit_images">Danh sách ảnh (mỗi dòng 1 link)</label>
+                                <textarea class="form-control" id="edit_images" rows="4" placeholder="https://..."></textarea>
+                            </div>
+
+                            <button class="btn btn-outline-primary w-100" id="saveRoomBtn" type="submit">Lưu thay đổi phòng</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thông tin thanh toán</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-box p-3 p-md-4 mb-3">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-7">
+                                <div class="mb-2"><strong>Ngân hàng:</strong> {{ payment_info["bank_name"] }}</div>
+                                <div class="mb-2"><strong>Chủ tài khoản:</strong> {{ payment_info["account_name"] }}</div>
+                                <div class="mb-2"><strong>Số tài khoản:</strong> <span id="paymentAccountNumber">{{ payment_info["account_number"] }}</span></div>
+                                <div class="mb-0"><strong>Địa chỉ khách sạn:</strong> {{ payment_info["hotel_address"] }}</div>
+                            </div>
+                            <div class="col-md-5 text-center">
+                                {% if payment_info["qr_image_url"] %}
+                                <img class="payment-qr" src="{{ payment_info["qr_image_url"] }}" alt="Mã QR thanh toán">
+                                {% else %}
+                                <div class="small text-secondary">Bạn có thể chuyển khoản theo số tài khoản bên cạnh. Nếu muốn hiển thị QR, cập nhật `PAYMENT_QR_IMAGE_URL` trong `.env`.</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="small text-secondary">
+                        Vui lòng hoàn tất thanh toán, sau đó bấm <strong>Tôi đã thanh toán</strong> để gửi yêu cầu đặt phòng.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="confirmPaidBtn">Tôi đã thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const roomsData = {{ rooms|tojson }};
+        const roomMap = new Map(roomsData.map((room) => [Number(room.id), room]));
+        const roomCards = document.querySelectorAll('.room-card');
+        const roomIdInput = document.getElementById('room_id');
+        const roomNameInput = document.getElementById('selectedRoomName');
+        const form = document.getElementById('bookingForm');
+        const messageBox = document.getElementById('messageBox');
+        const submitBtn = document.getElementById('submitBtn');
+        const editorForm = document.getElementById('editorForm');
+        const saveRoomBtn = document.getElementById('saveRoomBtn');
+        const editName = document.getElementById('edit_name');
+        const editType = document.getElementById('edit_type');
+        const editCapacity = document.getElementById('edit_capacity');
+        const editPrice = document.getElementById('edit_price');
+        const editDescription = document.getElementById('edit_description');
+        const editImages = document.getElementById('edit_images');
+        const confirmPaidBtn = document.getElementById('confirmPaidBtn');
+        const paymentModalEl = document.getElementById('paymentModal');
+        const paymentModal = new bootstrap.Modal(paymentModalEl);
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('check_in').min = today;
+        document.getElementById('check_out').min = today;
+        let pendingBookingPayload = null;
+
+        function fillEditor(room) {
+            if (!room) {
+                return;
+            }
+            editName.value = room.name || '';
+            editType.value = room.room_type || 'Standard';
+            editCapacity.value = room.capacity || 1;
+            editPrice.value = Math.round(Number(room.price_per_night || 0));
+            editDescription.value = room.description || '';
+            editImages.value = (room.images || []).join('\n');
+        }
+
+        function showMessage(type, text) {
+            messageBox.innerHTML = `<div class="alert alert-${type} mb-0">${text}</div>`;
+        }
+
+        roomCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                roomCards.forEach((c) => c.classList.remove('active'));
+                card.classList.add('active');
+                const roomId = Number(card.dataset.roomId);
+                const room = roomMap.get(roomId);
+                roomIdInput.value = roomId;
+                roomNameInput.value = `${room?.name || ''} (tối đa ${room?.capacity || ''} khách)`;
+                fillEditor(room);
+            });
+        });
+
+        fillEditor(roomsData[0]);
+
+        document.querySelectorAll('.room-price').forEach((item) => {
+            const value = Number(item.dataset.price || 0);
+            item.textContent = `${value.toLocaleString('vi-VN')} VNĐ/đêm`;
+        });
+
+        function buildBookingPayload() {
+            return {
+                room_id: Number(roomIdInput.value),
+                guest_name: document.getElementById('guest_name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim() || null,
+                check_in: document.getElementById('check_in').value,
+                check_out: document.getElementById('check_out').value,
+                num_guests: Number(document.getElementById('num_guests').value),
+                notes: document.getElementById('notes').value.trim() || null
+            };
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            messageBox.innerHTML = '';
+
+            if (!roomIdInput.value) {
+                showMessage('warning', 'Vui lòng chọn phòng trước khi đặt.');
+                return;
+            }
+
+            const payload = buildBookingPayload();
+
+            if (!payload.guest_name || !payload.email || !payload.check_in || !payload.check_out || !payload.num_guests) {
+                showMessage('warning', 'Vui lòng nhập đầy đủ thông tin bắt buộc.');
+                return;
+            }
+
+            pendingBookingPayload = payload;
+            paymentModal.show();
+        });
+
+        confirmPaidBtn.addEventListener('click', async () => {
+            if (!pendingBookingPayload) {
+                showMessage('warning', 'Không tìm thấy dữ liệu đặt phòng cần thanh toán.');
+                return;
+            }
+
+            confirmPaidBtn.disabled = true;
+            confirmPaidBtn.textContent = 'Đang gửi...';
+
+            try {
+                const response = await fetch('/bookings/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(pendingBookingPayload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage('danger', data.detail || 'Đặt phòng thất bại.');
+                    return;
+                }
+
+                paymentModal.hide();
+                showMessage('success', `Đặt phòng thành công! Mã booking: #${data.id}`);
+                form.reset();
+                roomCards.forEach((c) => c.classList.remove('active'));
+                roomIdInput.value = '';
+                roomNameInput.value = '';
+                pendingBookingPayload = null;
+                document.getElementById('check_in').min = today;
+                document.getElementById('check_out').min = today;
+            } catch (error) {
+                showMessage('danger', 'Không thể kết nối máy chủ. Vui lòng thử lại.');
+            } finally {
+                confirmPaidBtn.disabled = false;
+                confirmPaidBtn.textContent = 'Tôi đã thanh toán';
+            }
+        });
+
+        editorForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const images = editImages.value
+                .split('\n')
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+            const payload = {
+                name: editName.value.trim(),
+                room_type: editType.value.trim() || 'Standard',
+                price_per_night: Number(editPrice.value),
+                capacity: Number(editCapacity.value),
+                description: editDescription.value.trim(),
+                images
+            };
+
+            if (!payload.name || !payload.description || !payload.price_per_night || !payload.capacity) {
+                showMessage('warning', 'Dữ liệu chỉnh sửa chưa đầy đủ.');
+                return;
+            }
+
+            saveRoomBtn.disabled = true;
+            saveRoomBtn.textContent = 'Đang lưu...';
+
+            try {
+                const response = await fetch('/admin/rooms/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage('danger', data.detail || 'Không thể lưu thay đổi.');
+                    return;
+                }
+
+                showMessage('success', 'Đã lưu chỉnh sửa phòng. Trang sẽ tự tải lại để cập nhật.');
+                setTimeout(() => window.location.reload(), 700);
+            } catch (error) {
+                showMessage('danger', 'Lỗi kết nối khi lưu chỉnh sửa phòng.');
+            } finally {
+                saveRoomBtn.disabled = false;
+                saveRoomBtn.textContent = 'Lưu thay đổi phòng';
+            }
+        });
+    </script>
+</body>
+</html>

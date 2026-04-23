@@ -1,0 +1,10 @@
+{
+  "arkham_token": "",
+  "holders_per_asset": 10,
+  "track_btc": true,
+  "track_eth": true,
+  "track_sol": true,
+  "check_interval_seconds": 5,
+  "refresh_holders_seconds": 900,
+  "activity_cooldown_seconds": 120
+}

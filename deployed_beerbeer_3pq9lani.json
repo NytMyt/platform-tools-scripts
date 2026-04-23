@@ -1,0 +1,13 @@
+{
+  "network": "Solana Mainnet",
+  "token_name": "BEERBEER",
+  "symbol": "BEERBEER",
+  "decimals": 9,
+  "total_supply": 100000000,
+  "contract_address": "3pq9LANihMrrfwde1cQXvJvPx58KQmEhn15kJLzWmpYe",
+  "deployer": "BQHRHDNkdQVkCjy8Rw2FUd3mxhisZuDg9ZmUJi1E6e9t",
+  "tx_hash": "5ZfiUUWCr223UXwqwpxvYksYqDZ1xkhRkgcrAKbfmhdQcC6kK4d2DDPgFaijvw3TCyU5efqdmedHWgp1zYzzgmFa",
+  "decentralized": true,
+  "mint_authority": "NONE - fully decentralized",
+  "freeze_authority": "NONE - fully decentralized"
+}

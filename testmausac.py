@@ -1,0 +1,333 @@
+from time import sleep
+import os, time, sys
+try: 
+    import numpy as np
+    import cv2
+except: 
+    os.system("pip install cv2")
+    os.system("pip install numpy")
+    os.system("pip install opencv-python")
+import numpy as np
+import cv2
+
+class ADB:
+    def scroll(self,x1,y1,x2,y2):
+        os.system(f"adb -s {self.handle} shell input swipe {x1} {y1} {x2} {y2}")
+    def xoadulieu(self,package):
+        os.system(f"adb -s {self.handle} shell pm clear {package}")
+    def tatapp(self,package):
+        os.system(f"adb -s {self.handle} shell am foces-stop {package}")
+    def write(self,value):
+        os.system(f"adb -s {self.handle} shell input text {value}")
+    def key(self,x):
+        os.system(f"adb -s {self.handle} shell input keyevent {x}")
+    def __init__(self,handle):
+        self.handle = handle
+    def screen_capture(self,name):
+        os.system(f"adb -s {self.handle} exec-out screencap -p > {name}.png ")
+    def click(self,x,y):
+        os.system(f"adb -s {self.handle} shell input tap {x} {y}")
+    def find(self,img='',template_pic_name=False,threshold=0.99):
+        if template_pic_name == False:
+            self.screen_capture(self.handle)
+            template_pic_name = self.handle+'.png'
+        else:
+            self.screen_capture(template_pic_name)
+        img = cv2.imread(img)
+        img2 = cv2.imread(template_pic_name)
+        result = cv2.matchTemplate(img,img2,cv2.TM_CCOEFF_NORMED)
+        loc = np.where(result >= threshold)
+        test_data = list(zip(*loc[::-1]))
+        return test_data
+d = ADB('emulator-5660')
+def name1(d):
+    while True:
+        try:
+            sleep(5)
+            #lower_yellow = np.array([15,150,150])
+            #upper_yellow = np.array([35,255,255])
+            lower_purple = np.array([125, 43, 46])
+            upper_purple = np.array([155, 255, 255])
+            d.screen_capture('mausac')
+            image = cv2.imread('mausac.png')
+            hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+            mask_purple = cv2.inRange(hsv, lower_purple, upper_purple)
+            #cv2.imshow('A', mask_purple)
+            cv2.imwrite('mask_purple.png',mask_purple)
+            mask_purple = cv2.imread('mask_purple.png')
+            mask_purple = cv2.cvtColor(mask_purple, cv2.COLOR_BGR2RGB)
+            mautim = cv2.imread('mautim.png')
+            mautim = cv2.cvtColor(mautim, cv2.COLOR_BGR2RGB)
+            method = eval('cv2.TM_CCOEFF')
+            mask_purple_copy = mask_purple.copy()
+            res = cv2.matchTemplate(mask_purple_copy, mautim, method)
+            min_val, max_val, min_log, max_log = cv2.minMaxLoc(res)
+            print(min_log)
+            print(max_log)
+            print(min_val)
+            print(max_val)
+            if method in [cv2.TM_SQDIFF_NORMED, cv2.TM_SQDIFF]:
+                top_left = min_log
+            else:
+                top_left = max_log
+            heigh, width, channel = mautim.shape
+            bottom_right = (top_left[0]+width, top_left[1]+heigh)
+            cv2.rectangle(mask_purple, top_left, bottom_right, (255, 0, 0), 1)
+            x, y = max_log
+            a, b = min_log
+            print(x)
+            print(b)
+            m, n = (bottom_right)
+            print(m)
+            print(n)
+            h = (x+m)/2
+            k = (y+n)/2
+            print(h)
+            print(k)
+            x = int(h)
+            y = int(k)
+            print(x)
+            print(y)
+        
+            
+            #cv2.imshow('anh ket qua', mask_purple)
+            #k = cv2.waitKey(0) & 0xFF
+            #if k == 27:
+                #cv2.destroyAllWindows()
+            d.click(x,y)
+            name2(d)
+            break
+        except:
+            return 0
+def name2(d):
+    while True:
+        try:
+            sleep(2)
+            anh1=d.find('go.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                name3(d)
+                break  
+            else:
+                name8(d)
+        except:
+            return 0
+def name3(d):
+    while True:
+        try:
+            sleep(10)
+            #lower_yellow = np.array([15,150,150])
+            #upper_yellow = np.array([35,255,255])
+            lower_purple = np.array([125, 43, 46])
+            upper_purple = np.array([155, 255, 255])
+            d.screen_capture('mausac1')
+            image = cv2.imread('mausac1.png')
+            hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+            mask_purple = cv2.inRange(hsv, lower_purple, upper_purple)
+            #cv2.imshow('A', mask_purple)
+            cv2.imwrite('mask_purple.png',mask_purple)
+            mask_purple = cv2.imread('mask_purple.png')
+            mask_purple = cv2.cvtColor(mask_purple, cv2.COLOR_BGR2RGB)
+            print('2')
+            mautim = cv2.imread('mautim.png')
+            mautim = cv2.cvtColor(mautim, cv2.COLOR_BGR2RGB)
+            method = eval('cv2.TM_CCOEFF')
+            mask_purple_copy = mask_purple.copy()
+            print('2')
+            res = cv2.matchTemplate(mask_purple_copy, mautim, method)
+            min_val, max_val, min_log, max_log = cv2.minMaxLoc(res)
+            print(min_log)
+            print(max_log)
+            print(min_val)
+            print(max_val)
+            if method in [cv2.TM_SQDIFF_NORMED, cv2.TM_SQDIFF]:
+                top_left = min_log
+            else:
+                top_left = max_log
+            heigh, width, channel = mautim.shape
+            bottom_right = (top_left[0]+width, top_left[1]+heigh)
+            cv2.rectangle(mask_purple, top_left, bottom_right, (255, 0, 0), 1)
+            x, y = max_log
+            a, b = min_log
+            print(x)
+            print(b)
+            m, n = (bottom_right)
+            print(m)
+            print(n)
+            h = (x+m)/2
+            k = (y+n)/2
+            print(h)
+            print(k)
+            x = int(h)
+            y = int(k)
+            print(x)
+            print(y)
+        
+            
+            #cv2.imshow('anh ket qua', mask_purple)
+            #k = cv2.waitKey(0) & 0xFF
+            #if k == 27:
+               # cv2.destroyAllWindows()
+            d.click(x,y)
+            name4(d)
+            break
+        except:
+            return 0
+def name4(d):
+    while True:
+        try:
+            sleep(3)
+            anh1=d.find('danh.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                name5(d)
+                break  
+            else:
+                name51(d)
+        except:
+            return 0
+def name51(d):
+    while True:
+        try:
+            sleep(3)
+            anh1=d.find('exp.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                name6(d)
+                break  
+            else:
+                name511(d)
+        except:
+            return 0
+def name511(d):
+    while True:
+        try:
+            sleep(3)
+            anh1=d.find('rescue.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                name6(d)
+                break  
+        except:
+            return 0
+def name5(d):
+    while True:
+        try:
+            sleep(3)
+            anh1=d.find('march.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                print('6')
+                name6(d)
+                break  
+            else:
+                name6(d)
+                break
+        except:
+            return 0
+print('name6')
+def name6(d):
+    while True:
+        try:
+            sleep(5)
+            anh1=d.find('do.png')
+            if anh1>[(0,0)]:
+                d.click(175,436)
+                name7(d)
+                break  
+            else:
+                print('61')
+                name61(d)
+                break
+        except:
+            return 0
+print('name61')
+def name61(d):
+    while True:
+        try:
+            sleep(3)
+            d.click(48,22)
+            name3(d)
+            break  
+        except:
+            return 0
+def name7(d):
+    while True:
+        try:
+            sleep(5)
+            #lower_yellow = np.array([15,150,150])
+            #upper_yellow = np.array([35,255,255])
+            lower_purple = np.array([125, 43, 46])
+            upper_purple = np.array([155, 255, 255])
+            d.screen_capture('mausac')
+            image = cv2.imread('mausac.png')
+            print('1')
+            hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+            mask_purple = cv2.inRange(hsv, lower_purple, upper_purple)
+            print('1')
+            #cv2.imshow('A', mask_purple)
+            cv2.imwrite('mask_purple.png',mask_purple)
+            print('1')
+            mask_purple = cv2.imread('mask_purple.png')
+            mask_purple = cv2.cvtColor(mask_purple, cv2.COLOR_BGR2RGB)
+            print('2')
+            mautim = cv2.imread('mautim.png')
+            mautim = cv2.cvtColor(mautim, cv2.COLOR_BGR2RGB)
+            method = eval('cv2.TM_CCOEFF')
+            mask_purple_copy = mask_purple.copy()
+            print('2')
+            res = cv2.matchTemplate(mask_purple_copy, mautim, method)
+            min_val, max_val, min_log, max_log = cv2.minMaxLoc(res)
+            print(min_log)
+            print(max_log)
+            print(min_val)
+            print(max_val)
+            if method in [cv2.TM_SQDIFF_NORMED, cv2.TM_SQDIFF]:
+                top_left = min_log
+            else:
+                top_left = max_log
+            heigh, width, channel = mautim.shape
+            bottom_right = (top_left[0]+width, top_left[1]+heigh)
+            cv2.rectangle(mask_purple, top_left, bottom_right, (255, 0, 0), 1)
+            x, y = max_log
+            a, b = min_log
+            print(x)
+            print(b)
+            m, n = (bottom_right)
+            print(m)
+            print(n)
+            h = (x+m)/2
+            k = (y+n)/2
+            print(h)
+            print(k)
+            x = int(h)
+            y = int(k)
+            print(x)
+            print(y)
+        
+            
+            #cv2.imshow('anh ket qua', mask_purple)
+            #k = cv2.waitKey(0) & 0xFF
+            #if k == 27:
+            #    cv2.destroyAllWindows()
+            d.click(x,y)
+            name8(d)
+            break
+        except:
+            return 0
+def name8(d):
+    while True:
+        try:
+            sleep(3)
+            anh1=d.find('kt.png')
+            if anh1>[(0,0)]:
+                d.click(anh1[0][0],anh1[0][1])
+                print('ket thuc chuong trinh va bat dau lai')
+                sleep(3)
+                name1(d)
+                break  
+            else:
+                name2(d)
+        except:
+            return 0
+name1(d)

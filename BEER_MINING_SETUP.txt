@@ -1,0 +1,335 @@
+════════════════════════════════════════════════════════════
+🍺 BEER TOKEN MINING SYSTEM - SETUP GUIDE
+════════════════════════════════════════════════════════════
+
+🎉 CONGRATULATIONS! Token BEER deployed successfully!
+   Contract: 0xFB36aC3c58d10a2393CEef471C5a15E438e0787d
+
+════════════════════════════════════════════════════════════
+1️⃣  STEP 1: DEPLOY MINING POOL CONTRACT
+════════════════════════════════════════════════════════════
+
+Mining Pool là smart contract để:
+- Verify proof-of-work từ miners
+- Phát token rewards
+- Track mining statistics
+- Minh bạch & decentralized
+
+CÁCH DEPLOY:
+
+1. Truy cập: https://remix.ethereum.org/
+
+2. Tạo file: BEERMiningPool.sol
+   - Click "+" icon
+   - Paste code từ BEERMiningPool.sol
+
+3. Compile:
+   - Compiler version: 0.8.19
+   - Click "Compile BEERMiningPool.sol"
+
+4. Deploy:
+   - Environment: "Injected Provider - MetaMask"
+   - Network: Polygon (137)
+   - Contract: BEERMiningPool
+   - Constructor: No parameters
+   - Click "Deploy"
+
+5. SAVE POOL ADDRESS:
+   - Copy contract address
+   - Format: 0x...
+   - VD: 0x1234567890abcdef...
+
+════════════════════════════════════════════════════════════
+2️⃣  STEP 2: CONFIGURE MINING
+════════════════════════════════════════════════════════════
+
+Tạo file: mining_config.json
+
+{
+  "token_address": "0xFB36aC3c58d10a2393CEef471C5a15E438e0787d",
+  "mining_pool_address": "0x...",  ← YOUR POOL ADDRESS
+  "rpc_url": "https://polygon-rpc.com",
+  "wallet_address": "0x...",  ← YOUR WALLET
+  "difficulty_target": 1000000000000000,
+  "reward_per_block": 100000000000000000000,
+  "block_interval": 10
+}
+
+PARAMETERS:
+- token_address: BEER token contract
+- mining_pool_address: Newly deployed mining pool
+- wallet_address: Your wallet (rewards go here)
+- difficulty_target: Mining difficulty
+- reward_per_block: 100 BEER per valid proof
+
+════════════════════════════════════════════════════════════
+3️⃣  STEP 3: START MINING - CPU VERSION
+════════════════════════════════════════════════════════════
+
+SETUP:
+
+1. Cài đặt dependencies:
+   pip install web3 eth-account
+
+2. Chạy miner:
+   python beer_miner.py YOUR_WALLET_ADDRESS --threads 4
+
+EXAMPLE:
+   python beer_miner.py 0xAbCD123456... --threads 4
+
+PARAMETERS:
+- YOUR_WALLET_ADDRESS: Wallet to receive BEER rewards
+- --threads: Number of CPU cores to use (default: 1)
+- --gpu: Use GPU mining (if supported)
+
+EXPECTED BEHAVIOR:
+
+   ╔════════════════════════════════════════╗
+   ║   🍺 BEER TOKEN MINER - v1.0           ║
+   ║   Transparent CPU/GPU Mining           ║
+   ╚════════════════════════════════════════╝
+   
+   ⛏️  Wallet: 0xAbCD...
+   🖥️  GPU Mining: CPU Only
+   ⛓️  Contract: 0xFB36A...
+   📊 Difficulty: 1000000000000000
+   
+   🚀 Starting miner with 4 threads...
+   💰 Rewards will go to: 0xAbCD...
+   
+   🔄 Hash Rate: 15,234 H/s | Progress: 45.2%
+
+════════════════════════════════════════════════════════════
+4️⃣  STEP 4: MONITOR MINING PROGRESS
+════════════════════════════════════════════════════════════
+
+MINING DISCOVERY:
+
+Khi miner tìm thấy valid proof:
+
+   ✅ BLOCK FOUND!
+   Nonce: 123456789
+   Hash: a1b2c3d4e5f6...
+   Time: 45.23s
+   Hashes: 1,234,567
+
+   📤 Submitting proof to pool...
+   ✅ Proof accepted!
+   
+   🎉 REWARD EARNED!
+   Blocks Found: 1
+   Total Rewards: 100.00 BEER
+   Pending Claim: True
+
+════════════════════════════════════════════════════════════
+5️⃣  STEP 5: CLAIM REWARDS
+════════════════════════════════════════════════════════════
+
+CÁCH CLAIM:
+
+1. Kiểm tra pending rewards:
+   python claim_rewards.py balance \
+     --wallet 0xAbCD... \
+     --pool 0x...
+
+2. Claim rewards:
+   python claim_rewards.py claim \
+     --wallet 0xAbCD... \
+     --key 0x... \
+     --pool 0x...
+
+⚠️  SECURITY:
+   - KHÔNG share private key
+   - Giữ private key an toàn
+   - Chỉ dùng khi cần claim
+
+CONFIRMATION:
+
+   ✅ REWARDS CLAIMED!
+   
+   💎 Amount: 100.00 BEER
+   📤 TX Hash: 0x...
+   🔗 View: https://polygonscan.com/tx/0x...
+   
+   Your BEER tokens are now in your wallet! 🎉
+
+════════════════════════════════════════════════════════════
+6️⃣  STEP 6: VERIFY ON POLYGONSCAN
+════════════════════════════════════════════════════════════
+
+CHECK MINING POOL:
+
+1. Mở: https://polygonscan.com/
+
+2. Search pool contract address
+
+3. Xem:
+   - Contract Code (verify source)
+   - Read Contract (check statistics)
+   - Write Contract (submit mining proofs)
+
+STATISTICS:
+   - currentBlockNumber: Current block height
+   - totalMinesSubmitted: Total proofs submitted
+   - activeMinerCount: Active miners
+   - totalRewardsDistributed: Total BEER distributed
+
+════════════════════════════════════════════════════════════
+📊 MINING STATISTICS & MONITORING
+════════════════════════════════════════════════════════════
+
+Miner sẽ tự lưu statistics vào mining_stats.json:
+
+{
+  "wallet": "0xAbCD...",
+  "running": false,
+  "blocks_found": 5,
+  "total_hashes": 12345678,
+  "hash_rate": 15234.5,
+  "total_rewards": 500.0,
+  "timestamp": "2026-04-22T10:30:45.123456"
+}
+
+INTERPRETATIONS:
+
+- blocks_found: Số block bạn tìm được
+- total_hashes: Tổng hash tính toán
+- hash_rate: H/s (hash per second)
+- total_rewards: Tổng BEER nhận được
+- timestamp: Lần update cuối cùng
+
+════════════════════════════════════════════════════════════
+🖥️  CPU VS GPU MINING
+════════════════════════════════════════════════════════════
+
+CPU MINING:
+✅ Pros:
+   - Không cần cài thêm hardware
+   - Dễ setup
+   - Chạy trên bất kỳ máy nào
+
+❌ Cons:
+   - Tốc độ chậm
+   - Tìm block lâu hơn
+   - Tiêu thụ CPU cao
+
+GPU MINING:
+✅ Pros:
+   - Tốc độ nhanh 10-100x
+   - Tìm block nhanh hơn
+   - Rewards nhiều hơn
+
+❌ Cons:
+   - Cần GPU (NVIDIA/AMD)
+   - Cài đặt phức tạp hơn
+   - Nhiều điện năng
+
+ENABLE GPU:
+   python beer_miner.py YOUR_WALLET --gpu --threads 4
+
+INSTALL GPU SUPPORT:
+   pip install pycuda  # NVIDIA
+   pip install pyopencl  # AMD/Intel
+
+════════════════════════════════════════════════════════════
+🔐 TRANSPARENCY & VERIFICATION
+════════════════════════════════════════════════════════════
+
+PHẦN TỪ ĐÓ PHI TẬP TRUNG:
+
+✅ Smart Contract:
+   - Tất cả code công khai trên Remix
+   - Có thể verify trên PolygonScan
+   - Bất kỳ ai có thể audit
+
+✅ Rewards Distribution:
+   - Không có owner
+   - Không thể chỉnh sửa rewards
+   - Tất cả distribution on-chain
+
+✅ Mining Process:
+   - Proof-of-work transparent
+   - Bất kỳ ai có thể verify
+   - No hidden calculations
+
+✅ Mining Pool:
+   - Đầy đủ source code công khai
+   - Thống kê real-time on blockchain
+   - Ai cũng có thể join
+
+════════════════════════════════════════════════════════════
+📋 COMPLETE MINING WORKFLOW
+════════════════════════════════════════════════════════════
+
+DAY 1:
+├─ Deploy Mining Pool (5 phút)
+├─ Setup mining config (2 phút)
+└─ Start miner (0 phút)
+
+KỲ TIẾP:
+├─ Miner chạy background
+├─ Tìm blocks & earn BEER
+├─ Monitor progress (optional)
+└─ Accumulate rewards
+
+CLAIM TIME:
+├─ Check balance (1 phút)
+├─ Claim rewards (5 phút)
+└─ BEER in wallet (confirmation time)
+
+════════════════════════════════════════════════════════════
+📞 TROUBLESHOOTING
+════════════════════════════════════════════════════════════
+
+❌ ERROR: "Invalid wallet address"
+   FIX: Wallet phải bắt đầu với 0x và có 42 ký tự
+
+❌ ERROR: "Cannot connect to RPC"
+   FIX: Check internet connection hoặc thay RPC URL
+
+❌ ERROR: "Insufficient MATIC for gas fees"
+   FIX: Send 0.01+ MATIC tới wallet của bạn
+
+❌ ERROR: "GPU not available"
+   FIX: Cài đặt CUDA/OpenCL hoặc dùng CPU mode
+
+❌ Pool address not working:
+   FIX: Kiểm tra contract đã deploy trên Polygon chưa
+
+════════════════════════════════════════════════════════════
+🎯 NEXT STEPS
+════════════════════════════════════════════════════════════
+
+1. ✅ Deploy Mining Pool Contract trên Remix
+2. ✅ Copy pool contract address
+3. ✅ Update mining_config.json
+4. ✅ Start miner: python beer_miner.py YOUR_WALLET
+5. ✅ Monitor mining progress
+6. ✅ Claim rewards khi cần
+7. ✅ Share mining software với bạn bè!
+
+════════════════════════════════════════════════════════════
+💬 CHÚC MỪNG BẠN!
+════════════════════════════════════════════════════════════
+
+Bạn đã tạo ra:
+✅ Token BEER phi tập trung
+✅ Mining Pool minh bạch
+✅ CPU/GPU miner
+✅ Reward system
+
+Giờ mọi người có thể:
+✅ Đào BEER tokens
+✅ Earn rewards
+✅ Verify tất cả on blockchain
+✅ Cộng tác phi tập trung
+
+Token BEER của bạn giờ có:
+🔐 True decentralization
+🔍 Full transparency
+⛏️  Fair mining system
+💰 Real utility
+
+🎉 Good luck with your mining! 🎉
+
+════════════════════════════════════════════════════════════

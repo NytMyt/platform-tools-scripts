@@ -1,0 +1,8 @@
+edge-tts>=6.1.12
+google-api-python-client>=2.177.0
+google-auth-oauthlib>=1.2.2
+moviepy>=1.0.3
+Pillow>=10.4.0
+python-dotenv>=1.0.1
+requests>=2.32.3
+selenium>=4.34.2

@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BEER Miner Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0f1f1b;
+      --bg-2: #192f28;
+      --panel: rgba(14, 24, 22, 0.74);
+      --panel-border: rgba(224, 179, 99, 0.28);
+      --text: #f2e6cd;
+      --muted: #b9a980;
+      --accent: #f5c05a;
+      --accent-2: #ff8844;
+      --ok: #58d68d;
+      --warn: #ffcf66;
+      --danger: #ff7f7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(245, 192, 90, 0.2), transparent 60%),
+        radial-gradient(900px 500px at -10% 100%, rgba(255, 136, 68, 0.16), transparent 60%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: radial-gradient(#fff 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    .wrap {
+      width: min(1100px, 92vw);
+      margin: 28px auto 42px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero {
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(165deg, rgba(39, 26, 8, 0.55), rgba(16, 25, 24, 0.68));
+      backdrop-filter: blur(6px);
+      animation: rise 560ms ease-out;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      letter-spacing: 0.03em;
+      line-height: 0.92;
+      color: #ffd27f;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .card {
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+      animation: rise 620ms ease both;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: #ffd79a;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(255, 215, 154, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: rgba(10, 18, 16, 0.65);
+      outline: none;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 192, 90, 0.17);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #1e1708;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+    .ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 154, 0.35);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 215, 154, 0.2);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(6, 12, 11, 0.45);
+    }
+
+    .stat .k { color: var(--muted); font-size: 0.8rem; }
+    .stat .v { font-size: 1.18rem; margin-top: 4px; font-weight: 700; }
+
+    .status {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 154, 0.3);
+      color: #ffe6b6;
+      background: rgba(49, 35, 14, 0.45);
+    }
+
+    .status.ok {
+      color: #d8ffe8;
+      border-color: rgba(88, 214, 141, 0.4);
+      background: rgba(17, 56, 39, 0.42);
+    }
+
+    .status.err {
+      color: #ffd6d6;
+      border-color: rgba(255, 127, 127, 0.45);
+      background: rgba(70, 23, 23, 0.45);
+    }
+
+    .steps {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    code {
+      display: block;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(8, 14, 12, 0.7);
+      border: 1px solid rgba(255, 215, 154, 0.25);
+      padding: 10px;
+      color: #ffe5ba;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(2.2rem, 12vw, 3.3rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="wrap">
+    <section class="hero">
+      <h1>BEER MINER DASHBOARD</h1>
+      <p>Trang web này giúp bạn đào BEER rõ ràng hơn: nhập challenge/miner, chọn độ khó, chạy nhiều worker CPU trên trình duyệt, nhận nonce hợp lệ và dùng nonce đó gọi instruction Mine trên Solana.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Thong so dao</h2>
+
+        <div class="field">
+          <label>Vi Phantom</label>
+          <div class="buttons" style="margin-top: 2px;">
+            <button id="btn-connect-wallet">Ket noi Phantom</button>
+            <button id="btn-disconnect-wallet" class="ghost" disabled>Ngat ket noi</button>
+          </div>
+          <input id="wallet-address" readonly placeholder="Chua ket noi vi" />
+          <input id="wallet-miner-hex" readonly placeholder="BEER_MINER se tu dong cap nhat khi ket noi" />
+        </div>
+
+        <div class="field">
+          <label for="challenge">BEER_CHALLENGE (hex 64 ky tu)</label>
+          <input id="challenge" placeholder="vd: 1c342e..." />
+        </div>
+
+        <div class="field">
+          <label for="miner">BEER_MINER (hex 64 ky tu)</label>
+          <input id="miner" placeholder="vd: 9a8bca..." />
+        </div>
+
+        <div class="field">
+          <label for="difficulty">Difficulty bits</label>
+          <input id="difficulty" type="number" min="1" max="30" value="20" />
+        </div>
+
+        <div class="field">
+          <label for="workers">So worker CPU</label>
+          <input id="workers" type="number" min="1" max="64" />
+        </div>
+
+        <div class="field">
+          <label for="rpc-url">Solana RPC URL</label>
+          <input id="rpc-url" placeholder="https://api.mainnet-beta.solana.com" />
+        </div>
+
+        <div class="field">
+          <label for="program-id">BEER Program ID</label>
+          <input id="program-id" placeholder="Program ID da deploy" />
+        </div>
+
+        <div class="field">
+          <label for="mint-address">BEER Mint Address</label>
+          <input id="mint-address" placeholder="Mint cua token BEER" />
+        </div>
+
+        <div class="field">
+          <label for="miner-token-account">Token account nhan thuong (SPL token account)</label>
+          <input id="miner-token-account" placeholder="Token account cua BEER cua nguoi dao" />
+          <div class="buttons" style="margin-top: 2px;">
+            <button id="btn-derive-ata" class="ghost">Tu tao dia chi ATA tu vi + mint</button>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button id="btn-random">Tao challenge ngau nhien</button>
+          <button id="btn-start">Bat dau dao</button>
+          <button id="btn-stop" class="ghost" disabled>Dung</button>
+          <button id="btn-use-env" class="ghost">Nap gia tri mau</button>
+        </div>
+
+        <div id="status" class="status">San sang.</div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Trang thai</div><div class="v" id="st-state">Idle</div></div>
+          <div class="stat"><div class="k">Hash/s uoc tinh</div><div class="v" id="st-hps">0</div></div>
+          <div class="stat"><div class="k">Thu nghiem</div><div class="v" id="st-tries">0</div></div>
+          <div class="stat"><div class="k">Thoi gian</div><div class="v" id="st-elapsed">0.00s</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Ket qua</h2>
+        <div class="field">
+          <label>Nonce hop le</label>
+          <input id="result-nonce" readonly placeholder="chua co" />
+        </div>
+        <div class="field">
+          <label>Hash</label>
+          <input id="result-hash" readonly placeholder="chua co" />
+        </div>
+        <div class="field">
+          <label>Lenh goi Mine (goi y)</label>
+          <code id="result-call">Mine(nonce)</code>
+        </div>
+
+        <div class="buttons">
+          <button id="btn-sync-state" class="ghost">Dong bo state tu chain</button>
+          <button id="btn-claim" disabled>Claim nonce len Solana</button>
+          <button id="btn-toggle-auto" class="ghost">Auto mine + claim: OFF</button>
+        </div>
+        <code id="result-signature">Tx signature: chua co</code>
+
+        <h2 style="margin-top: 14px;">Quy trinh nhanh</h2>
+        <ol class="steps">
+          <li>Nhap challenge va miner hex 64 ky tu.</li>
+          <li>Ket noi Phantom va bam Dong bo state tu chain de lay challenge moi nhat.</li>
+          <li>Nhan Bat dau dao, doi tim nonce hop le.</li>
+          <li>Bam Claim nonce len Solana de ky va gui transaction Mine.</li>
+          <li>Bat Auto mine + claim neu muon dao lien tuc.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
+  <script>
+    const challengeEl = document.getElementById("challenge");
+    const minerEl = document.getElementById("miner");
+    const difficultyEl = document.getElementById("difficulty");
+    const workersEl = document.getElementById("workers");
+    const statusEl = document.getElementById("status");
+
+    const stState = document.getElementById("st-state");
+    const stHps = document.getElementById("st-hps");
+    const stTries = document.getElementById("st-tries");
+    const stElapsed = document.getElementById("st-elapsed");
+
+    const resultNonce = document.getElementById("result-nonce");
+    const resultHash = document.getElementById("result-hash");
+    const resultCall = document.getElementById("result-call");
+
+    const btnRandom = document.getElementById("btn-random");
+    const btnStart = document.getElementById("btn-start");
+    const btnStop = document.getElementById("btn-stop");
+    const btnUseEnv = document.getElementById("btn-use-env");
+    const btnConnectWallet = document.getElementById("btn-connect-wallet");
+    const btnDisconnectWallet = document.getElementById("btn-disconnect-wallet");
+    const walletAddressEl = document.getElementById("wallet-address");
+    const walletMinerHexEl = document.getElementById("wallet-miner-hex");
+    const rpcUrlEl = document.getElementById("rpc-url");
+    const programIdEl = document.getElementById("program-id");
+    const mintAddressEl = document.getElementById("mint-address");
+    const minerTokenAccountEl = document.getElementById("miner-token-account");
+    const btnSyncState = document.getElementById("btn-sync-state");
+    const btnClaim = document.getElementById("btn-claim");
+    const btnToggleAuto = document.getElementById("btn-toggle-auto");
+    const btnDeriveAta = document.getElementById("btn-derive-ata");
+    const resultSignatureEl = document.getElementById("result-signature");
+
+    const defaultMiner = "9a8bcade747ff008a0070c4fa0f2ffb7fef8737f337e57f831a5451fdee2aa8f";
+    const defaultChallenge = "1c342e027157e25eb209090162724c433d62b7a5aa8dc45ce48c6027eec22848";
+    const TOKEN_PROGRAM_ID = new solanaWeb3.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+    const ASSOCIATED_TOKEN_PROGRAM_ID = new solanaWeb3.PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+
+    let workers = [];
+    let running = false;
+    let startTs = 0;
+    let totalTries = 0;
+    let tickTimer = null;
+    let connectedWallet = null;
+    let autoMode = false;
+    let claimInFlight = false;
+    let autoPendingRestart = false;
+
+    const suggestedWorkers = Math.min(Math.max(navigator.hardwareConcurrency || 4, 1), 32);
+    workersEl.value = String(suggestedWorkers);
+
+    function setStatus(text, cls = "") {
+      statusEl.className = `status ${cls}`.trim();
+      statusEl.textContent = text;
+    }
+
+    function randomHex32() {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function decodeBase58(base58) {
+      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      const base = alphabet.length;
+      const bytes = [0];
+
+      for (const char of base58) {
+        const value = alphabet.indexOf(char);
+        if (value < 0) {
+          throw new Error("Dia chi vi khong dung dinh dang base58.");
+        }
+
+        let carry = value;
+        for (let i = 0; i < bytes.length; i++) {
+          const n = bytes[i] * base + carry;
+          bytes[i] = n & 0xff;
+          carry = n >> 8;
+        }
+
+        while (carry > 0) {
+          bytes.push(carry & 0xff);
+          carry >>= 8;
+        }
+      }
+
+      for (const char of base58) {
+        if (char === "1") {
+          bytes.push(0);
+        } else {
+          break;
+        }
+      }
+
+      return new Uint8Array(bytes.reverse());
+    }
+
+    function getPhantomProvider() {
+      if (window.solana && window.solana.isPhantom) {
+        return window.solana;
+      }
+      return null;
+    }
+
+    function setWalletDisconnected(reason = "San sang. Ban co the ket noi Phantom de dao bang vi cua minh.") {
+      connectedWallet = null;
+      walletAddressEl.value = "";
+      walletMinerHexEl.value = "";
+      btnConnectWallet.disabled = false;
+      btnDisconnectWallet.disabled = true;
+      setStatus(reason);
+    }
+
+    function bindWalletAccount(base58Address) {
+      const raw = decodeBase58(base58Address);
+      if (raw.length !== 32) {
+        throw new Error("Pubkey tu Phantom khong phai 32 bytes.");
+      }
+
+      const minerHex = bytesToHex(raw);
+      connectedWallet = {
+        base58: base58Address,
+        hex: minerHex,
+      };
+
+      walletAddressEl.value = base58Address;
+      walletMinerHexEl.value = minerHex;
+      minerEl.value = minerHex;
+      btnConnectWallet.disabled = true;
+      btnDisconnectWallet.disabled = false;
+      setStatus("Da ket noi Phantom. BEER_MINER da cap nhat theo vi.", "ok");
+    }
+
+    async function connectWallet() {
+      const provider = getPhantomProvider();
+      if (!provider) {
+        setStatus("Khong tim thay Phantom. Hay cai extension Phantom va tai lai trang.", "err");
+        window.open("https://phantom.app/", "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      try {
+        const resp = await provider.connect();
+        bindWalletAccount(resp.publicKey.toString());
+      } catch (err) {
+        setStatus(`Ket noi Phantom that bai: ${err?.message || err}`, "err");
+      }
+    }
+
+    async function disconnectWallet() {
+      const provider = getPhantomProvider();
+      try {
+        if (provider) {
+          await provider.disconnect();
+        }
+      } catch (err) {
+        setStatus(`Ngat Phantom gap loi: ${err?.message || err}`, "err");
+      }
+
+      setWalletDisconnected("Da ngat ket noi Phantom.");
+    }
+
+    function tryRestoreWalletSession() {
+      const provider = getPhantomProvider();
+      if (!provider) return;
+
+      provider.connect({ onlyIfTrusted: true })
+        .then((resp) => bindWalletAccount(resp.publicKey.toString()))
+        .catch(() => setWalletDisconnected());
+    }
+
+    function isHex64(v) {
+      return /^[0-9a-fA-F]{64}$/.test(v || "");
+    }
+
+    function getPubkeyOrThrow(value, label) {
+      const v = (value || "").trim();
+      if (!v) {
+        throw new Error(`${label} dang rong.`);
+      }
+      return new solanaWeb3.PublicKey(v);
+    }
+
+    function encodeMineInstructionData(nonce) {
+      const data = new Uint8Array(9);
+      data[0] = 1;
+      const n = BigInt(nonce);
+      if (n < 0n) {
+        throw new Error("Nonce khong hop le.");
+      }
+      let x = n;
+      for (let i = 0; i < 8; i++) {
+        data[1 + i] = Number(x & 0xffn);
+        x >>= 8n;
+      }
+      return data;
+    }
+
+    function deriveAtaAddress(owner, mint) {
+      const [ata] = solanaWeb3.PublicKey.findProgramAddressSync(
+        [owner.toBuffer(), TOKEN_PROGRAM_ID.toBuffer(), mint.toBuffer()],
+        ASSOCIATED_TOKEN_PROGRAM_ID,
+      );
+      return ata;
+    }
+
+    async function loadBeerStateFromChain() {
+      const rpc = (rpcUrlEl.value || "").trim();
+      if (!rpc) {
+        throw new Error("Can nhap RPC URL.");
+      }
+
+      const programId = getPubkeyOrThrow(programIdEl.value, "Program ID");
+      const connection = new solanaWeb3.Connection(rpc, "confirmed");
+      const [statePda] = solanaWeb3.PublicKey.findProgramAddressSync(
+        [new TextEncoder().encode("beer_state")],
+        programId,
+      );
+
+      const info = await connection.getAccountInfo(statePda, "confirmed");
+      if (!info || !info.data) {
+        throw new Error("Khong doc duoc state account. Kiem tra Program ID va deployment.");
+      }
+
+      const data = info.data;
+      if (data.length < 75) {
+        throw new Error("State account qua ngan, khong dung dinh dang BeerState.");
+      }
+
+      const stateMint = new solanaWeb3.PublicKey(data.slice(10, 42));
+      const difficulty = data[1];
+      const challenge = bytesToHex(data.slice(43, 75));
+
+      challengeEl.value = challenge;
+      difficultyEl.value = String(difficulty);
+      mintAddressEl.value = stateMint.toBase58();
+
+      return {
+        challenge,
+        difficulty,
+        statePda,
+      };
+    }
+
+    async function claimNonceOnChain() {
+      if (claimInFlight) {
+        return;
+      }
+
+      const provider = getPhantomProvider();
+      if (!provider) {
+        setStatus("Can ket noi Phantom truoc khi claim.", "err");
+        return;
+      }
+
+      if (!connectedWallet) {
+        setStatus("Chua co vi Phantom dang ket noi.", "err");
+        return;
+      }
+
+      const nonceText = resultNonce.value.trim();
+      if (!nonceText) {
+        setStatus("Chua co nonce hop le de claim.", "err");
+        return;
+      }
+
+      claimInFlight = true;
+      btnClaim.disabled = true;
+      setStatus("Dang ky va gui transaction Mine...", "");
+
+      try {
+        const rpc = (rpcUrlEl.value || "").trim();
+        if (!rpc) {
+          throw new Error("Can nhap RPC URL.");
+        }
+
+        const programId = getPubkeyOrThrow(programIdEl.value, "Program ID");
+        const mint = getPubkeyOrThrow(mintAddressEl.value, "Mint address");
+        const minerToken = getPubkeyOrThrow(minerTokenAccountEl.value, "Token account nhan thuong");
+        const walletPubkey = new solanaWeb3.PublicKey(connectedWallet.base58);
+
+        const connection = new solanaWeb3.Connection(rpc, "confirmed");
+        const [statePda] = solanaWeb3.PublicKey.findProgramAddressSync(
+          [new TextEncoder().encode("beer_state")],
+          programId,
+        );
+        const [mintAuthPda] = solanaWeb3.PublicKey.findProgramAddressSync(
+          [new TextEncoder().encode("beer_mint_auth")],
+          programId,
+        );
+
+        const minerTokenInfo = await connection.getAccountInfo(minerToken, "confirmed");
+        if (!minerTokenInfo) {
+          throw new Error("Token account nhan thuong chua ton tai. Hay tao ATA truoc roi claim.");
+        }
+
+        const ix = new solanaWeb3.TransactionInstruction({
+          programId,
+          keys: [
+            { pubkey: walletPubkey, isSigner: true, isWritable: false },
+            { pubkey: statePda, isSigner: false, isWritable: true },
+            { pubkey: mint, isSigner: false, isWritable: true },
+            { pubkey: minerToken, isSigner: false, isWritable: true },
+            { pubkey: mintAuthPda, isSigner: false, isWritable: false },
+            { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+          ],
+          data: encodeMineInstructionData(nonceText),
+        });
+
+        const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("confirmed");
+        const tx = new solanaWeb3.Transaction({
+          feePayer: walletPubkey,
+          recentBlockhash: blockhash,
+          lastValidBlockHeight,
+        }).add(ix);
+
+        const sendRes = await provider.signAndSendTransaction(tx);
+        const sig = sendRes.signature;
+        resultSignatureEl.textContent = `Tx signature: ${sig}`;
+        await connection.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
+
+        setStatus("Claim thanh cong. Dang dong bo challenge moi tu chain...", "ok");
+        await loadBeerStateFromChain();
+        setStatus("Claim thanh cong va da cap nhat challenge moi.", "ok");
+      } catch (err) {
+        setStatus(`Claim that bai: ${err?.message || err}`, "err");
+      } finally {
+        claimInFlight = false;
+        btnClaim.disabled = !resultNonce.value.trim();
+
+        if (autoMode && autoPendingRestart) {
+          autoPendingRestart = false;
+          startMining();
+        }
+      }
+    }
+
+    function resetResult() {
+      resultNonce.value = "";
+      resultHash.value = "";
+      resultCall.textContent = "Mine(nonce)";
+      resultSignatureEl.textContent = "Tx signature: chua co";
+      btnClaim.disabled = true;
+    }
+
+    function stopMining(reason = "Da dung.") {
+      for (const w of workers) {
+        w.terminate();
+      }
+      workers = [];
+      running = false;
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      stState.textContent = "Idle";
+      if (tickTimer) {
+        clearInterval(tickTimer);
+        tickTimer = null;
+      }
+      setStatus(reason);
+    }
+
+    function startMining() {
+      const challenge = challengeEl.value.trim().toLowerCase();
+      const miner = minerEl.value.trim().toLowerCase();
+      const difficulty = Number(difficultyEl.value || 20);
+      const workerCount = Math.max(1, Math.min(64, Number(workersEl.value || suggestedWorkers)));
+
+      if (!isHex64(challenge)) {
+        setStatus("Challenge khong hop le: can 64 ky tu hex.", "err");
+        return;
+      }
+      if (!isHex64(miner)) {
+        setStatus("Miner khong hop le: can 64 ky tu hex.", "err");
+        return;
+      }
+      if (!Number.isFinite(difficulty) || difficulty < 1 || difficulty > 30) {
+        setStatus("Difficulty nen trong khoang 1..30 de test tren browser.", "err");
+        return;
+      }
+
+      resetResult();
+      totalTries = 0;
+      startTs = performance.now();
+      running = true;
+      btnStart.disabled = true;
+      btnStop.disabled = false;
+      stState.textContent = "Mining";
+      stTries.textContent = "0";
+      stHps.textContent = "0";
+      setStatus(`Dang dao voi ${workerCount} worker...`);
+
+      workers = [];
+      for (let i = 0; i < workerCount; i++) {
+        const worker = new Worker("./miner-worker.js");
+        worker.onmessage = (ev) => {
+          if (!running) return;
+          const msg = ev.data;
+
+          if (msg.type === "progress") {
+            totalTries += msg.tries;
+            stTries.textContent = totalTries.toLocaleString("en-US");
+            return;
+          }
+
+          if (msg.type === "found") {
+            resultNonce.value = String(msg.nonce);
+            resultHash.value = msg.hash;
+            resultCall.textContent = `Mine(${msg.nonce})`;
+            stState.textContent = "Found";
+            setStatus("Tim thay nonce hop le. Hay gui transaction Mine len Solana.", "ok");
+            stopMining("Tim thay nonce hop le.");
+            btnClaim.disabled = false;
+
+            if (autoMode) {
+              autoPendingRestart = true;
+              claimNonceOnChain();
+            }
+          }
+        };
+
+        worker.postMessage({
+          type: "start",
+          challenge,
+          miner,
+          difficulty,
+          startNonce: i,
+          step: workerCount,
+        });
+
+        workers.push(worker);
+      }
+
+      tickTimer = setInterval(() => {
+        if (!running) return;
+        const elapsed = (performance.now() - startTs) / 1000;
+        stElapsed.textContent = `${elapsed.toFixed(2)}s`;
+        const hps = elapsed > 0 ? Math.floor(totalTries / elapsed) : 0;
+        stHps.textContent = hps.toLocaleString("en-US");
+      }, 300);
+    }
+
+    btnRandom.addEventListener("click", () => {
+      challengeEl.value = randomHex32();
+      setStatus("Da tao challenge ngau nhien moi.");
+    });
+
+    btnUseEnv.addEventListener("click", () => {
+      challengeEl.value = defaultChallenge;
+      minerEl.value = defaultMiner;
+      setStatus("Da nap challenge/miner mau de test nhanh.");
+    });
+
+    btnSyncState.addEventListener("click", async () => {
+      try {
+        setStatus("Dang dong bo state tu chain...");
+        await loadBeerStateFromChain();
+        setStatus("Da dong bo challenge + difficulty + mint tu chain.", "ok");
+      } catch (err) {
+        setStatus(`Dong bo state that bai: ${err?.message || err}`, "err");
+      }
+    });
+
+    btnClaim.addEventListener("click", claimNonceOnChain);
+
+    btnDeriveAta.addEventListener("click", () => {
+      try {
+        if (!connectedWallet) {
+          throw new Error("Can ket noi Phantom truoc.");
+        }
+        const owner = new solanaWeb3.PublicKey(connectedWallet.base58);
+        const mint = getPubkeyOrThrow(mintAddressEl.value, "Mint address");
+        const ata = deriveAtaAddress(owner, mint);
+        minerTokenAccountEl.value = ata.toBase58();
+        setStatus("Da dien token account ATA tu vi + mint.", "ok");
+      } catch (err) {
+        setStatus(`Khong the tao ATA: ${err?.message || err}`, "err");
+      }
+    });
+
+    btnToggleAuto.addEventListener("click", () => {
+      autoMode = !autoMode;
+      btnToggleAuto.textContent = `Auto mine + claim: ${autoMode ? "ON" : "OFF"}`;
+      setStatus(autoMode ? "Auto mode da bat." : "Auto mode da tat.");
+    });
+
+    btnConnectWallet.addEventListener("click", connectWallet);
+    btnDisconnectWallet.addEventListener("click", disconnectWallet);
+
+    btnStart.addEventListener("click", startMining);
+    btnStop.addEventListener("click", () => stopMining("Da dung theo yeu cau."));
+
+    challengeEl.value = defaultChallenge;
+    minerEl.value = defaultMiner;
+    rpcUrlEl.value = "https://api.mainnet-beta.solana.com";
+    programIdEl.value = "";
+    mintAddressEl.value = "";
+    minerTokenAccountEl.value = "";
+    btnClaim.disabled = true;
+    tryRestoreWalletSession();
+  </script>
+</body>
+</html>
